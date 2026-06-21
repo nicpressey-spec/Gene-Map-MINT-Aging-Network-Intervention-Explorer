@@ -1,6 +1,6 @@
 # Gene Map: MINT Aging Network Intervention Explorer
 
-A desktop application for exploring the [Maypop Labs](https://maypoplabs.org) MINT knowledge graph of human aging biology. Load a graph, flip a node, and watch the signal cascade through activating and inhibiting edges — then read its net effect on the network's aging endpoints.
+A desktop application for exploring the [Maypop Labs](https://maypoplabs.org) MINT knowledge graph of human aging biology. Load a graph, flip a node, and watch the signal cascade through activating and inhibiting edges then read its net effect on the network's aging endpoints.
 
 Built with Node.js, Electron, and D3.js.
 
