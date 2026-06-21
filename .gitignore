@@ -1,0 +1,19 @@
+# Node modules — never commit these, they're regenerated with npm install
+node_modules/
+
+# macOS junk
+.DS_Store
+
+# Windows junk
+Thumbs.db
+desktop.ini
+
+# Zip files
+*.zip
+
+# Electron build output (if you ever package the app)
+dist/
+out/
+
+# Environment files
+.env

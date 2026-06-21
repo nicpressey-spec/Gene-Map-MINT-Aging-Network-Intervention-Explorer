@@ -1,0 +1,131 @@
+# Gene Map: MINT Aging Network Intervention Explorer
+
+A desktop application for exploring the [Maypop Labs](https://maypoplabs.org) MINT knowledge graph of human aging biology. Load a graph, flip a node, and watch the signal cascade through activating and inhibiting edges — then read its net effect on the network's aging endpoints.
+
+Built with Node.js, Electron, and D3.js.
+
+---
+
+## What It Does
+
+The [MINT project](https://maypoplabs.org/projects/mint) autonomously reads biomedical literature and extracts mechanistic relationships between genes, proteins, processes, and phenotypes into a knowledge graph. This tool takes that graph and reframes it as a **perturbation engine**: a way to ask "if I activate or knock down this node, what happens downstream?"
+
+Key insight: this applies PRISM-style Boolean perturbation logic to MINT's literature graph, connecting two of Maypop Labs' projects in a single interactive tool.
+
+---
+
+## Features
+
+**Intervention simulation**
+Click any node to run a signed-propagation cascade. Activating or knocking down a node ripples through the network via activating and inhibiting edges, including de-repression (knocking down a repressor correctly turns its targets on).
+
+**Significance ranking**
+Every actionable node is ranked by significance = aging direction x downstream reach. A node scores high only if it pushes aging endpoints in the right direction and influences a large part of the network. Pre-computes dietary restriction, GHR knockout, and partial reprogramming as top anti-aging levers on the built-in graph.
+
+**Attractor map**
+Runs cascades from all possible starting nodes and tallies how often each node ends up ON. High-frequency nodes are the network's natural attractors: states the system gravitates toward regardless of starting point. Matches what emerges from PRISM's Boolean network attractor analysis on single-cell data.
+
+**Basin of attraction**
+Click any attractor to highlight its basin: every upstream node that can eventually drive the network into that state. Organismal aging has 82 upstream contributors on the current MINT graph.
+
+**Step-by-step cascade trace**
+The dossier panel shows exactly which nodes flipped ON or OFF, via which source node, through which relationship type.
+
+**Druggability flag**
+Pulled from DrugBank and ChEMBL cross-references already embedded in the graph. No external API calls.
+
+**File loader**
+Load any MINT-format `.json` or `.graphml` graph file. Endpoints are detected by name automatically so the tool works on future graph exports without modification.
+
+**Literature citations**
+Hover any edge to see the number of supporting evidence records and DOI.
+
+---
+
+## Requirements
+
+- [Node.js](https://nodejs.org) LTS (v22 or v24 recommended)
+- npm (comes with Node)
+
+---
+
+## Installation
+
+```bash
+# 1. Clone the repo
+git clone https://github.com/YOUR_USERNAME/gene-map.git
+cd gene-map
+
+# 2. Install dependencies (downloads Electron, one-time only)
+npm install
+```
+
+---
+
+## Running the App
+
+```bash
+npm start
+```
+
+A desktop window opens with the built-in MINT graph loaded and ready to explore. No browser needed.
+
+---
+
+## Loading a New Graph
+
+Click the **Load graph file** button in the left panel and select any `.json` or `.graphml` file exported from MINT. The tool will:
+
+1. Parse the file (supports both Cytoscape JSON and GraphML formats)
+2. Detect aging endpoints by name automatically
+3. Rebuild the graph, significance rankings, and attractor map
+
+The built-in graph (baked into `index.html` at build time) is always available as the default.
+
+---
+
+## Project Structure
+
+```
+gene-map/
+├── index.html        # The full application: UI, simulation engine, graph data
+├── main.js           # Electron shell: creates the window, handles file dialog
+├── preload.js        # Secure bridge between Electron and the web page
+├── package.json      # Project config and dependencies
+└── package-lock.json # Dependency lockfile
+```
+
+---
+
+## Roadmap
+
+**V2.2 (next)**
+- Proper signed-delta propagation with path-conflict aggregation
+- Two-axis normalized scoring (aging burden vs longevity, separately)
+- Tunable endpoint weights
+- Evidence-weighted scoring (well-cited edges count more)
+
+**Later**
+- Gene Ontology enrichment per node (pre-baked, no live API calls)
+- Multi-node perturbation for combination knockouts
+- Search autocomplete and browsable node list
+- Mobile and touch support
+- Live graph data from MINT pipeline
+
+---
+
+## Data
+
+The built-in graph is an early export from the [MINT project](https://maypoplabs.org/projects/mint) at Maypop Labs. It contains 172 nodes and 189 edges spanning genes, proteins, small molecules, biological processes, and aging phenotypes, each relationship backed by literature citations.
+
+---
+
+## Acknowledgments
+
+Built in collaboration with [Maypop Labs](https://maypoplabs.org) and the MINT project. Graph data generated by the MINT autonomous literature mining system.
+
+---
+
+## License
+
+MIT
