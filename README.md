@@ -53,7 +53,7 @@ Hover any edge to see the number of supporting evidence records and DOI.
 
 ```bash
 # 1. Clone the repo
-git clone https://github.com/YOUR_USERNAME/gene-map.git
+git clone https://github.com/nicpressey-spec/gene-map.git
 cd gene-map
 
 # 2. Install dependencies (downloads Electron, one-time only)
